@@ -437,6 +437,10 @@ export class Config {
       }
     }
 
+    if (player.isSanctioned()) {
+      toAdd *= this.sanctionTroopGrowthMultiplier();
+    }
+
     return Math.min(player.troops() + toAdd, max) - player.troops();
   }
 

@@ -112,3 +112,41 @@ describe("Politics in player updates", () => {
     expect(update.politics.vote.yes).toEqual([victim.smallID()]);
   });
 });
+
+describe("Sanction effects", () => {
+  function sanction() {
+    reportNuclearStrike(game, aggressor, victim);
+    castSanctionVote(game, third, aggressor, true);
+    ticks(201);
+  }
+
+  test("supporters stop trading", () => {
+    sanction();
+    expect(aggressor.canTrade(third)).toBe(false);
+    expect(third.canTrade(aggressor)).toBe(false);
+    expect(victim.canTrade(third)).toBe(true);
+  });
+
+  test("nukes are banned, then cost double", () => {
+    const cost = () => game.unitInfo(UnitType.AtomBomb).cost(game, aggressor);
+    const bomb = () => aggressor.canBuild(UnitType.AtomBomb, game.ref(0, 10));
+    aggressor.addGold(10_000_000n);
+    aggressor.buildUnit(UnitType.MissileSilo, game.ref(0, 0), {});
+    ticks(1);
+    expect(bomb()).not.toBe(false);
+    sanction();
+    expect(bomb()).toBe(false);
+    ticks(1800);
+    expect(bomb()).not.toBe(false);
+    expect(cost()).toBe(1_500_000n);
+    ticks(1800);
+    expect(cost()).toBe(750_000n);
+  });
+
+  test("troops grow slower", () => {
+    const before = game.config().troopIncreaseRate(aggressor);
+    sanction();
+    const after = game.config().troopIncreaseRate(aggressor);
+    expect(after / before).toBeCloseTo(0.75, 1);
+  });
+});

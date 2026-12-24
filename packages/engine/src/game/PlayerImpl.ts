@@ -1319,7 +1319,12 @@ export class PlayerImpl implements Player {
   canTrade(other: Player): boolean {
     const embargo =
       other.hasEmbargoAgainst(this) || this.hasEmbargoAgainst(other);
-    return !embargo && other.id() !== this.id();
+    return (
+      !embargo &&
+      !this.isSanctionedBy(other) &&
+      !other.isSanctionedBy(this) &&
+      other.id() !== this.id()
+    );
   }
 
   getEmbargoes(): Embargo[] {
@@ -1551,6 +1556,14 @@ export class PlayerImpl implements Player {
     knownCost: Gold | null = null,
   ): boolean {
     if (this.mg.config().isUnitDisabled(unitType)) {
+      return false;
+    }
+    if (
+      (unitType === UnitType.AtomBomb ||
+        unitType === UnitType.HydrogenBomb ||
+        unitType === UnitType.MIRV) &&
+      this.isSanctioned()
+    ) {
       return false;
     }
     const cost = knownCost ?? this.mg.unitInfo(unitType).cost(this.mg, this);

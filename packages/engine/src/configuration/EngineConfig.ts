@@ -361,11 +361,15 @@ export class EngineConfig extends Config {
           UnitType.Factory,
         );
       case UnitType.AtomBomb:
-        return this.costWrapper(() => 750_000, UnitType.AtomBomb);
+        return this.nukeCost(
+          this.costWrapper(() => 750_000, UnitType.AtomBomb),
+        );
       case UnitType.HydrogenBomb:
-        return this.costWrapper(() => 5_000_000, UnitType.HydrogenBomb);
+        return this.nukeCost(
+          this.costWrapper(() => 5_000_000, UnitType.HydrogenBomb),
+        );
       case UnitType.MIRV:
-        return (game: Game, player: Player) => {
+        return this.nukeCost((game: Game, player: Player) => {
           if (
             player.type() === PlayerType.Human &&
             this.hasInfiniteGoldFor(player)
@@ -373,7 +377,7 @@ export class EngineConfig extends Config {
             return 0n;
           }
           return MIRV_BASE_COST + BigInt(game.mirvsLaunched()) * 15_000_000n;
-        };
+        });
       case UnitType.MissileSilo:
         return this.costWrapper(() => 1_000_000, UnitType.MissileSilo);
       case UnitType.DefensePost:
@@ -444,6 +448,11 @@ export class EngineConfig extends Config {
       return base + BigInt(hc.startingGold);
     }
     return base;
+  }
+
+  private nukeCost(base: EngineUnitInfo["cost"]): EngineUnitInfo["cost"] {
+    return (game: Game, player: Player, extraUnits?: number) =>
+      base(game, player, extraUnits) * BigInt(player.nukeCostMultiplier());
   }
 
   private costWrapper(
