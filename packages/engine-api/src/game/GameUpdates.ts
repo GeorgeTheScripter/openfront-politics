@@ -234,6 +234,12 @@ export interface AttackUpdate {
   retreating: boolean;
 }
 
+export interface PoliticsView {
+  reputation: number;
+  sanctionTicks: number;
+  vote: { ticks: number; yes: number[]; no: number[] } | null;
+}
+
 /**
  * Player snapshot delivered worker -> main thread.
  *
@@ -276,6 +282,7 @@ export interface PlayerUpdate {
   allies?: number[];
   embargoes?: Set<PlayerID>;
   isTraitor?: boolean;
+  politics?: PoliticsView;
   traitorRemainingTicks?: number;
   inDoomsdayClock?: boolean;
   isDecaying?: boolean;

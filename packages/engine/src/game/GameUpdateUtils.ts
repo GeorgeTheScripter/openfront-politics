@@ -6,6 +6,7 @@ import {
   AttackUpdate,
   GameUpdateType,
   PlayerUpdate,
+  PoliticsView,
 } from "@openfront/engine-api/game/GameUpdates";
 
 /**
@@ -54,6 +55,7 @@ export function diffPlayerUpdate(
     prev.trainGold === next.trainGold &&
     prev.piracyGold === next.piracyGold &&
     prev.isTraitor === next.isTraitor &&
+    politicsEqual(prev.politics, next.politics) &&
     prev.traitorRemainingTicks === next.traitorRemainingTicks &&
     prev.inDoomsdayClock === next.inDoomsdayClock &&
     prev.markedDoomsdayClockTick === next.markedDoomsdayClockTick &&
@@ -110,6 +112,7 @@ export function diffPlayerUpdate(
   // tilesOwned / gold / troops / goldEarned intentionally absent — see
   // EXCEPTION above (goldEarned churns every tick via worker income).
   setIfDifferent("isTraitor", prev.isTraitor === next.isTraitor);
+  setIfDifferent("politics", politicsEqual(prev.politics, next.politics));
   setIfDifferent(
     "traitorRemainingTicks",
     prev.traitorRemainingTicks === next.traitorRemainingTicks,
@@ -164,6 +167,17 @@ export function diffPlayerUpdate(
   );
 
   return changed ? diff : null;
+}
+
+function politicsEqual(a?: PoliticsView, b?: PoliticsView): boolean {
+  if (a === undefined || b === undefined) return a === b;
+  return (
+    a.reputation === b.reputation &&
+    a.sanctionTicks === b.sanctionTicks &&
+    a.vote?.ticks === b.vote?.ticks &&
+    a.vote?.yes.length === b.vote?.yes.length &&
+    a.vote?.no.length === b.vote?.no.length
+  );
 }
 
 function numberArrayEqual(a?: number[], b?: number[]): boolean {

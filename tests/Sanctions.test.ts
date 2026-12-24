@@ -102,3 +102,13 @@ describe("Sanctions vote", () => {
     await expectSnapshotRoundTrip(game, "plains", 30);
   });
 });
+
+describe("Politics in player updates", () => {
+  test("carries the vote and reputation", () => {
+    game.executeNextTick();
+    reportNuclearStrike(game, aggressor, victim);
+    const update = (aggressor as any).toFullUpdate();
+    expect(update.politics.reputation).toBe(90);
+    expect(update.politics.vote.yes).toEqual([victim.smallID()]);
+  });
+});

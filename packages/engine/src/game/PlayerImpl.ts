@@ -30,6 +30,7 @@ import {
   AttackUpdate,
   GameUpdateType,
   PlayerUpdate,
+  PoliticsView,
 } from "@openfront/engine-api/game/GameUpdates";
 import { ReadonlyTileSet } from "@openfront/engine-api/game/ReadViews";
 import { ClientID } from "@openfront/engine-api/Schemas";
@@ -418,6 +419,7 @@ export class PlayerImpl implements Player {
       allies: allies,
       embargoes: embargoes,
       isTraitor: this.isTraitor(),
+      politics: this.politicsView(),
       traitorRemainingTicks: this.getTraitorRemainingTicks(),
       inDoomsdayClock: this.inDoomsdayClock(),
       isDecaying: this.isDecaying(),
@@ -934,6 +936,23 @@ export class PlayerImpl implements Player {
       this.mg.ticks(),
       this.mg.config().reputationRecoveryTicks(),
     );
+  }
+
+  private politicsView(): PoliticsView {
+    const now = this.mg.ticks();
+    const vote = this.politics.vote;
+    return {
+      reputation: this.reputation(),
+      sanctionTicks: Math.max(0, this.politics.sanctionedUntil - now),
+      vote:
+        vote === null
+          ? null
+          : {
+              ticks: Math.max(0, vote.endsAt - now),
+              yes: [...vote.yes],
+              no: [...vote.no],
+            },
+    };
   }
 
   isSanctioned(): boolean {

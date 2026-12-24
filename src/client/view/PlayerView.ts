@@ -19,6 +19,7 @@ import {
   AllianceView,
   AttackUpdate,
   PlayerUpdate,
+  PoliticsView,
 } from "@openfront/engine-api/game/GameUpdates";
 import { PlayerLike } from "@openfront/engine-api/game/ReadViews";
 import { ClientID } from "@openfront/engine-api/Schemas";
@@ -57,6 +58,12 @@ export class PlayerView implements PlayerLike {
   public cosmetics!: PlayerCosmetics;
   /** The equipped pattern as this player draws it (see teamPattern). */
   public drawnPattern: PlayerCosmetics["pattern"];
+  /** Outside PlayerState, so the replay codec stays unchanged. */
+  public politics: PoliticsView = {
+    reputation: 100,
+    sanctionTicks: 0,
+    vote: null,
+  };
 
   // Assigned via computeColors() in the constructor; re-assignable on theme change.
   private _territoryColor!: Colord;
@@ -88,6 +95,7 @@ export class PlayerView implements PlayerLike {
       this.state.outgoingEmojis = [];
     }
     this.static = playerStaticFromUpdate(data);
+    if (data.politics !== undefined) this.politics = data.politics;
 
     // First emission always carries name + playerType (see playerStaticFromUpdate).
     if (data.clientID === game.myClientID()) {
@@ -219,6 +227,7 @@ export class PlayerView implements PlayerLike {
    */
   applyUpdate(pu: PlayerUpdate): void {
     applyStateUpdate(this.state, pu);
+    if (pu.politics !== undefined) this.politics = pu.politics;
     // applyStateUpdate refreshes outgoingEmojis every tick; re-apply the
     // "Disable emojis" setting so live emojis stay hidden when it's off (#4430).
     if (!userSettings.emojis()) {
@@ -610,6 +619,10 @@ export class PlayerView implements PlayerLike {
     }
 
     return false;
+  }
+
+  isSanctioned(): boolean {
+    return this.politics.sanctionTicks > 0;
   }
 
   isTraitor(): boolean {

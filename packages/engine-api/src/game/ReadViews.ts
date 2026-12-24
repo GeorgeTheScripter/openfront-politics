@@ -24,6 +24,7 @@ export interface PlayerLike {
   type(): PlayerType;
   isLobbyCreator(): boolean;
   numTilesOwned(): number;
+  isSanctioned(): boolean;
   troops(): number;
   gold(): Gold;
   units(type: UnitType): readonly UnitLike[];
