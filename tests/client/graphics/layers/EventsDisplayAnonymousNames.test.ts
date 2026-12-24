@@ -87,6 +87,21 @@ describe("EventsDisplay resolves player names via focusPlayerID", () => {
     expect(events[0].description).not.toBe("RealName");
   });
 
+  it("translates sanction messages instead of showing the key", () => {
+    ed.onDisplayMessageEvent({
+      type: GameUpdateType.DisplayEvent,
+      message: "sanctions.status_passed",
+      messageType: 0,
+      playerID: null,
+      params: { name: "RealName" },
+      focusPlayerID: 2,
+    } as never);
+
+    const events = (ed as unknown as { events: { description: string }[] })
+      .events;
+    expect(events[0].description).toBe("Silent Falcon");
+  });
+
   it("falls back to the raw params when focusPlayerID is absent", () => {
     ed.onDisplayMessageEvent({
       type: GameUpdateType.DisplayEvent,

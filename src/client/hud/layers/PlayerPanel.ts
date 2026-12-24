@@ -592,6 +592,14 @@ export class PlayerPanel extends LitElement implements Controller {
     return Math.ceil(ticksToSeconds(ticksLeft));
   }
 
+  private renderReputation(other: PlayerView) {
+    return html`<div class="text-center text-xs text-gray-300">
+      ${translateText("player_panel.reputation", {
+        value: other.politics?.reputation ?? 100,
+      })}
+    </div>`;
+  }
+
   private renderTraitorBadge(other: PlayerView) {
     if (!other.isTraitor()) return html``;
 
@@ -816,7 +824,7 @@ export class PlayerPanel extends LitElement implements Controller {
           ></player-card>
           ${this.renderCloseButton()}
         </div>
-        ${this.renderTraitorBadge(other)}
+        ${this.renderTraitorBadge(other)} ${this.renderReputation(other)}
         ${this.renderRelationPillIfNation(other, my)}
       `;
     }
@@ -889,7 +897,7 @@ export class PlayerPanel extends LitElement implements Controller {
         }
         ${this.renderCloseButton()}
       </div>
-      ${this.renderTraitorBadge(other)}
+      ${this.renderTraitorBadge(other)} ${this.renderReputation(other)}
       ${this.renderRelationPillIfNation(other, my)}
     `;
   }

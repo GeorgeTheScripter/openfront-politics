@@ -1,5 +1,4 @@
 import { GameMap, TileRef } from "@openfront/engine-api/game/GameMap";
-import type { PoliticsState } from "./Politics";
 import {
   AllianceInfo,
   AllPlayers,
@@ -51,6 +50,7 @@ import type { EngineConfig } from "../configuration/EngineConfig";
 import { AbstractGraph } from "../pathfinding/algorithms/AbstractGraph";
 import { PathFinder } from "../pathfinding/types";
 import type { ExecRecord, SnapshotWriter } from "../snapshot/SnapshotContext";
+import type { PoliticsState } from "./Politics";
 import { RailNetwork } from "./RailNetwork";
 import { Stats } from "./Stats";
 

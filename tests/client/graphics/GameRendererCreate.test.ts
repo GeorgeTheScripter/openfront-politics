@@ -42,6 +42,7 @@ const HUD_TAGS = [
   "chat-modal",
   "multi-tab-modal",
   "heads-up-message",
+  "sanctions-panel",
   "performance-overlay",
   "alert-frame",
   "spawn-timer",

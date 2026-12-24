@@ -854,7 +854,10 @@ export class EventsDisplay extends LitElement implements Controller {
     let text: Pick<GameEvent, "description" | "parts"> = {
       description: event.message,
     };
-    if (event.message.startsWith("events_display.")) {
+    if (
+      event.message.startsWith("events_display.") ||
+      event.message.startsWith("sanctions.")
+    ) {
       const params = this.resolveParams(event);
       const strong = Object.keys(params).filter(
         (name) => typeof params[name] === "string",

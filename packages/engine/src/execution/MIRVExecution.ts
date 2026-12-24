@@ -18,8 +18,8 @@ import {
 } from "@openfront/engine-lib/snapshot/SnapshotType";
 import { simpleHash } from "@openfront/engine-lib/Util";
 import { z } from "zod";
-import { reportNuclearStrike } from "../game/Politics";
 import { Execution, Game, Player, Unit } from "../game/Game";
+import { reportNuclearStrike } from "../game/Politics";
 import { UniversalPathFinding } from "../pathfinding/PathFinder";
 import {
   ParabolaUniversalPathFinder,

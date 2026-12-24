@@ -185,6 +185,13 @@ export class SendQuickChatEvent implements GameEvent {
   ) {}
 }
 
+export class SendSanctionVoteIntentEvent implements GameEvent {
+  constructor(
+    public readonly target: PlayerView,
+    public readonly support: boolean,
+  ) {}
+}
+
 export class SendEmbargoIntentEvent implements GameEvent {
   constructor(
     public readonly target: PlayerView,
@@ -359,6 +366,13 @@ export class Transport {
       this.onSendDonateTroopIntent(e),
     );
     this.subscribe(SendQuickChatEvent, (e) => this.onSendQuickChatIntent(e));
+    this.subscribe(SendSanctionVoteIntentEvent, (e) =>
+      this.sendIntent({
+        type: "sanction_vote",
+        target: e.target.id(),
+        support: e.support,
+      }),
+    );
     this.subscribe(SendEmbargoIntentEvent, (e) => this.onSendEmbargoIntent(e));
     this.subscribe(SendEmbargoAllIntentEvent, (e) =>
       this.onSendEmbargoAllIntent(e),

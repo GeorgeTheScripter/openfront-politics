@@ -45,6 +45,7 @@ import { PerformanceOverlay } from "./layers/PerformanceOverlay";
 import { PlayerInfoOverlay } from "./layers/PlayerInfoOverlay";
 import { PlayerPanel } from "./layers/PlayerPanel";
 import { ReplayPanel } from "./layers/ReplayPanel";
+import { SanctionsPanel } from "./layers/SanctionsPanel";
 import { SettingsModal } from "./layers/SettingsModal";
 import { SpawnTimer } from "./layers/SpawnTimer";
 import { TutorialPanel } from "./layers/TutorialPanel";
@@ -269,6 +270,14 @@ export function createRenderer(
     console.error("heads-up message not found");
   }
   headsUpMessage.game = game;
+  const sanctionsPanel = document.querySelector(
+    "sanctions-panel",
+  ) as SanctionsPanel;
+  if (!(sanctionsPanel instanceof SanctionsPanel)) {
+    console.error("sanctions panel not found");
+  }
+  sanctionsPanel.game = game;
+  sanctionsPanel.eventBus = eventBus;
 
   const performanceOverlay = document.querySelector(
     "performance-overlay",
@@ -376,6 +385,7 @@ export function createRenderer(
     settingsModal,
     playerPanel,
     headsUpMessage,
+    sanctionsPanel,
     multiTabModal,
     inGamePromo,
     tutorialPanel,
@@ -403,6 +413,7 @@ export function createRenderer(
     settingsModal,
     playerPanel,
     headsUpMessage,
+    sanctionsPanel,
     multiTabModal,
     inGamePromo,
     tutorialPanel,

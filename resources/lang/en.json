@@ -2820,6 +2820,7 @@
     "report_submit": "Submit report",
     "report_title": "Report player",
     "reported": "Reported",
+    "reputation": "Reputation: {value}/100",
     "send_alliance": "Send Alliance",
     "send_gold": "Send Gold",
     "send_troops": "Send Troops",
@@ -3294,6 +3295,19 @@
   "rewards_modal": {
     "claimed": "{count, plural, one {Reward claimed!} other {# rewards claimed!}}",
     "title": "Rewards"
+  },
+  "sanctions": {
+    "no": "No",
+    "own_vote": "Others are voting on sanctions against you",
+    "prompt": "{name} used a nuclear weapon. Impose sanctions?",
+    "sanctioned": "{name} is under sanctions: {seconds}s",
+    "started": "Vote on sanctions against {name}",
+    "status_failed": "Sanctions against {name} rejected",
+    "status_passed": "Sanctions imposed on {name}",
+    "tally": "For {yes}% · Against {no}% · {seconds}s",
+    "voted": "Vote cast",
+    "yes": "Yes",
+    "you_sanctioned": "You are under sanctions: no trade with supporters, no nuclear weapons, slower troop growth ({seconds}s)"
   },
   "saved_games": {
     "code_placeholder": "Paste a shared game link or code",
