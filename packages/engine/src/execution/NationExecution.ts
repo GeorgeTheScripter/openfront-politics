@@ -33,6 +33,7 @@ import type {
   SnapshotReader,
   SnapshotWriter,
 } from "../snapshot/SnapshotContext";
+import { voteOnSanctions } from "./nation/NationSanctionBehavior";
 import { NationAllianceBehavior } from "./nation/NationAllianceBehavior";
 import { NationAttackBehavior } from "./nation/NationAttackBehavior";
 import { NationEmojiBehavior } from "./nation/NationEmojiBehavior";
@@ -234,6 +235,8 @@ export class NationExecution implements Execution {
       tutorialWarship(this.mg, this.player, ticks);
       return;
     }
+
+    if (ticks % 10 === 0) voteOnSanctions(this.mg, this.player);
 
     this.attackBehavior.followUpLandings();
     this.attackBehavior.strikeIdleSpawn();

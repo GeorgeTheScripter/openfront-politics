@@ -1,4 +1,6 @@
 import { PlayerType, UnitType } from "@openfront/engine-api/game/GameTypes";
+import { AllianceRequestExecution } from "@openfront/engine/execution/alliance/AllianceRequestExecution";
+import { voteOnSanctions } from "@openfront/engine/execution/nation/NationSanctionBehavior";
 import { NukeExecution } from "@openfront/engine/execution/NukeExecution";
 import { SanctionVoteExecution } from "@openfront/engine/execution/SanctionVoteExecution";
 import { Game, Player } from "@openfront/engine/game/Game";
@@ -158,5 +160,24 @@ describe("SanctionVoteExecution", () => {
     game.addExecution(new SanctionVoteExecution(third, aggressor.id(), false));
     ticks(2);
     expect(aggressor.politics.vote?.no).toEqual([third.smallID()]);
+  });
+});
+
+describe("Nation sanction votes", () => {
+  test("a neutral nation condemns the strike", () => {
+    reportNuclearStrike(game, aggressor, victim);
+    voteOnSanctions(game, third);
+    expect(aggressor.politics.vote?.yes).toContain(third.smallID());
+  });
+
+  test("an ally stands by the aggressor", () => {
+    game.addExecution(new AllianceRequestExecution(aggressor, third.id()));
+    ticks(1);
+    game.addExecution(new AllianceRequestExecution(third, aggressor.id()));
+    ticks(2);
+    expect(third.isAlliedWith(aggressor)).toBe(true);
+    reportNuclearStrike(game, aggressor, victim);
+    voteOnSanctions(game, third);
+    expect(aggressor.politics.vote?.no).toContain(third.smallID());
   });
 });

@@ -136,6 +136,14 @@ export class NationAllianceBehavior {
       }
       return false;
     }
+    // Distrust states with a bad record even after the traitor mark is gone
+    if (
+      otherPlayer.reputation() <
+        this.game.config().reputationDistrustThreshold() &&
+      this.random.nextInt(0, 100) < 80
+    ) {
+      return false;
+    }
     // Reject if otherPlayer has allied with a lot of players (Hard and Impossible only)
     // To make sure there are enough non-friendly players in the game to stop the crown with nukes
     if (this.hasTooManyAlliances(otherPlayer)) {
