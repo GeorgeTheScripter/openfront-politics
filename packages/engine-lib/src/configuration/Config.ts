@@ -108,6 +108,30 @@ export class Config {
   traitorDuration(): number {
     return 30 * 10; // 30 seconds
   }
+  sanctionVoteDuration(): number {
+    return 20 * 10;
+  }
+  sanctionDuration(): number {
+    return 180 * 10;
+  }
+  sanctionNukeCostMultiplier(): number {
+    return 2;
+  }
+  sanctionTroopGrowthMultiplier(): number {
+    return 0.75;
+  }
+  reputationBetrayalPenalty(): number {
+    return 40;
+  }
+  reputationStrikePenalty(): number {
+    return 10;
+  }
+  reputationRecoveryTicks(): number {
+    return 100;
+  }
+  reputationDistrustThreshold(): number {
+    return 50;
+  }
 
   // Doomsday Clock config, resolved against defaults. One read per tick.
   doomsdayClockConfig(): typeof DOOMSDAY_CLOCK_DEFAULTS {

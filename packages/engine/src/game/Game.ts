@@ -1,4 +1,5 @@
 import { GameMap, TileRef } from "@openfront/engine-api/game/GameMap";
+import type { PoliticsState } from "./Politics";
 import {
   AllianceInfo,
   AllPlayers,
@@ -349,6 +350,8 @@ export interface Player extends PlayerLike {
   isAlive(): boolean;
   isTraitor(): boolean;
   markTraitor(): void;
+  readonly politics: PoliticsState;
+  reputation(): number;
   // Doomsday Clock (anti-stall): marked when below the rising territory bar.
   inDoomsdayClock(): boolean;
   /** Territory is actively rotting away (the final doomsday phase). */

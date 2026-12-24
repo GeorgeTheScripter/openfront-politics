@@ -88,6 +88,13 @@ import {
 import { GameImpl } from "./GameImpl";
 import { diffPlayerUpdate, packAttackTroopDeltas } from "./GameUpdateUtils";
 import {
+  changeReputation,
+  copyPolitics,
+  newPolitics,
+  PoliticsState,
+  reputationAt,
+} from "./Politics";
+import {
   bumpTraversalGeneration,
   tileTraversalScratch,
 } from "./TileTraversalScratch";
@@ -159,6 +166,7 @@ export class PlayerImpl implements Player {
   private _goldEarned: bigint = 0n;
 
   markedTraitorTick = -1;
+  politics: PoliticsState = newPolitics();
   markedDoomsdayClockTick = -1;
   /** Tick territory rot last took land from this player (-1 = never). */
   private rottedAtTick = -1;
@@ -912,6 +920,20 @@ export class PlayerImpl implements Player {
 
     // Record stats (only for real Humans)
     this.mg.stats().betray(this);
+    changeReputation(
+      this.politics,
+      this.mg.ticks(),
+      -this.mg.config().reputationBetrayalPenalty(),
+      this.mg.config().reputationRecoveryTicks(),
+    );
+  }
+
+  reputation(): number {
+    return reputationAt(
+      this.politics,
+      this.mg.ticks(),
+      this.mg.config().reputationRecoveryTicks(),
+    );
   }
 
   // A dead player is never "in doomsday clock": nothing clears the mark on death
@@ -2024,6 +2046,7 @@ export class PlayerImpl implements Player {
       piracyGold: this._piracyGold,
       goldEarned: this._goldEarned,
       markedTraitorTick: this.markedTraitorTick,
+      politics: copyPolitics(this.politics),
       markedDoomsdayClockTick: this.markedDoomsdayClockTick,
       rottedAtTick: this.rottedAtTick,
       betrayalCount: this._betrayalCount,
@@ -2097,6 +2120,7 @@ export class PlayerImpl implements Player {
     this._piracyGold = s.piracyGold;
     this._goldEarned = s.goldEarned;
     this.markedTraitorTick = s.markedTraitorTick;
+    this.politics = copyPolitics(s.politics);
     this.markedDoomsdayClockTick = s.markedDoomsdayClockTick;
     this.rottedAtTick = s.rottedAtTick;
     this._betrayalCount = s.betrayalCount;
@@ -2158,10 +2182,11 @@ export class PlayerImpl implements Player {
 
 export const PlayerSnapshot = snapshotType({
   name: "Player",
-  version: 2,
+  version: 3,
   migrations: {
     // v1 had no scenario nations, so none was playable.
     1: (d) => ({ ...d, playable: false }),
+    2: (d) => ({ ...d, politics: newPolitics() }),
   },
   schema: z.object({
     smallID: zInt(),
@@ -2177,6 +2202,16 @@ export const PlayerSnapshot = snapshotType({
     piracyGold: z.bigint(),
     goldEarned: z.bigint(),
     markedTraitorTick: zInt(),
+    politics: z.object({
+      reputation: zInt(),
+      reputationTick: zInt(),
+      sanctionedUntil: zInt(),
+      surchargeUntil: zInt(),
+      supporters: z.array(zInt()),
+      vote: z
+        .object({ endsAt: zInt(), yes: z.array(zInt()), no: z.array(zInt()) })
+        .nullable(),
+    }),
     markedDoomsdayClockTick: zInt(),
     rottedAtTick: zInt(),
     betrayalCount: zInt(),
