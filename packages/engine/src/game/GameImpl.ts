@@ -98,6 +98,7 @@ import {
   Unit,
 } from "./Game";
 import { PlayerImpl } from "./PlayerImpl";
+import { tickSanctions } from "./Politics";
 import { RailNetwork } from "./RailNetwork";
 import {
   createRailNetwork,
@@ -676,6 +677,9 @@ export class GameImpl implements Game {
     }
 
     this.removeInactiveExecutions();
+    for (const player of this._playersBySmallID) {
+      tickSanctions(this, player);
+    }
 
     for (const player of this._playersBySmallID) {
       // Sampled before toUpdate so the reading is of the tick that just ran.

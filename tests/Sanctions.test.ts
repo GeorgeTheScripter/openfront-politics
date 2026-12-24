@@ -1,6 +1,12 @@
-import { PlayerType } from "@openfront/engine-api/game/GameTypes";
+import { PlayerType, UnitType } from "@openfront/engine-api/game/GameTypes";
+import { NukeExecution } from "@openfront/engine/execution/NukeExecution";
 import { Game, Player } from "@openfront/engine/game/Game";
+import {
+  castSanctionVote,
+  reportNuclearStrike,
+} from "@openfront/engine/game/Politics";
 import { playerInfo, setup } from "./util/Setup";
+import { expectSnapshotRoundTrip } from "./util/Snapshot";
 
 let game: Game;
 let aggressor: Player;
@@ -38,5 +44,61 @@ describe("Reputation", () => {
     expect(aggressor.reputation()).toBe(70);
     ticks(5000);
     expect(aggressor.reputation()).toBe(100);
+  });
+});
+
+describe("Sanctions vote", () => {
+  test("strike opens a vote with the victim already in favour", () => {
+    reportNuclearStrike(game, aggressor, victim);
+    expect(aggressor.politics.vote?.yes).toEqual([victim.smallID()]);
+    expect(aggressor.reputation()).toBe(90);
+  });
+
+  test("passes when the weight for is larger", () => {
+    reportNuclearStrike(game, aggressor, victim);
+    castSanctionVote(game, third, aggressor, true);
+    ticks(201);
+    expect(aggressor.politics.vote).toBeNull();
+    expect(aggressor.isSanctioned()).toBe(true);
+    expect(aggressor.isSanctionedBy(third)).toBe(true);
+  });
+
+  test("fails when a bigger state votes against", () => {
+    reportNuclearStrike(game, aggressor, victim);
+    castSanctionVote(game, third, aggressor, false);
+    ticks(201);
+    expect(aggressor.isSanctioned()).toBe(false);
+  });
+
+  test("ignores the aggressor's own vote and a second vote", () => {
+    reportNuclearStrike(game, aggressor, victim);
+    castSanctionVote(game, aggressor, aggressor, false);
+    castSanctionVote(game, victim, aggressor, false);
+    expect(aggressor.politics.vote?.no).toEqual([]);
+  });
+
+  test("sanctions expire and a new strike extends them", () => {
+    reportNuclearStrike(game, aggressor, victim);
+    ticks(1000);
+    reportNuclearStrike(game, aggressor, victim);
+    ticks(1500);
+    expect(aggressor.isSanctioned()).toBe(true);
+    ticks(400);
+    expect(aggressor.isSanctioned()).toBe(false);
+  });
+
+  test("a launched bomb triggers the vote", () => {
+    aggressor.addGold(10_000_000n);
+    aggressor.buildUnit(UnitType.MissileSilo, game.ref(0, 0), {});
+    game.addExecution(
+      new NukeExecution(UnitType.AtomBomb, aggressor, game.ref(0, 10), null),
+    );
+    ticks(3);
+    expect(aggressor.politics.vote).not.toBeNull();
+  });
+
+  test("survives a snapshot", async () => {
+    reportNuclearStrike(game, aggressor, victim);
+    await expectSnapshotRoundTrip(game, "plains", 30);
   });
 });

@@ -20,6 +20,7 @@ import {
   zTile,
 } from "@openfront/engine-lib/snapshot/SnapshotType";
 import { z } from "zod";
+import { reportNuclearStrike } from "../game/Politics";
 import { Execution, Game, isUnit, Player, Unit } from "../game/Game";
 import { UniversalPathFinding } from "../pathfinding/PathFinder";
 import { ParabolaUniversalPathFinder } from "../pathfinding/PathFinder.Parabola";
@@ -148,6 +149,26 @@ export class NukeExecution implements Execution {
       });
     }
     return this.tilesToDestroyCache;
+  }
+
+  /** Everyone the blast hits counts, so aiming just off a border doesn't help. */
+  private reportStrike() {
+    const type = this.nuke!.type();
+    const hit = listNukeBreakAlliance({
+      game: this.mg,
+      targetTile: this.dst,
+      magnitude: this.mg.config().nukeMagnitudes(type as NukeType),
+      threshold: this.mg.config().nukeAllianceBreakThreshold(type as NukeType),
+    });
+    const owner = this.mg.owner(this.dst);
+    const ids = owner.isPlayer() ? [owner.smallID(), ...hit] : [...hit];
+    for (const id of ids) {
+      const victim = this.mg.playerBySmallID(id);
+      if (victim.isPlayer() && victim !== this.player) {
+        reportNuclearStrike(this.mg, this.player, victim);
+        return;
+      }
+    }
   }
 
   /**
@@ -284,6 +305,7 @@ export class NukeExecution implements Execution {
       this.nuke.updateNukeState({ waitTicks: this.waitTicks });
       this.recordMotionPlan(ticks);
       if (this.nuke.type() !== UnitType.MIRVWarhead && !this.freeLaunch) {
+        this.reportStrike();
         this.maybeBreakAlliances(precomputedBreakSet ?? undefined);
       }
       if (this.mg.hasOwner(this.dst)) {

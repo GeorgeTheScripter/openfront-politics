@@ -936,6 +936,22 @@ export class PlayerImpl implements Player {
     );
   }
 
+  isSanctioned(): boolean {
+    return this.mg.ticks() < this.politics.sanctionedUntil;
+  }
+
+  isSanctionedBy(other: Player): boolean {
+    return (
+      this.isSanctioned() && this.politics.supporters.includes(other.smallID())
+    );
+  }
+
+  nukeCostMultiplier(): number {
+    return this.mg.ticks() < this.politics.surchargeUntil
+      ? this.mg.config().sanctionNukeCostMultiplier()
+      : 1;
+  }
+
   // A dead player is never "in doomsday clock": nothing clears the mark on death
   // (the execution only processes alive contenders), so gate on isAlive() to
   // avoid a stuck skull/panel and per-tick update churn for eliminated players.

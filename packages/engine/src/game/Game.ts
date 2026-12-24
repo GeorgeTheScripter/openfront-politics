@@ -352,6 +352,9 @@ export interface Player extends PlayerLike {
   markTraitor(): void;
   readonly politics: PoliticsState;
   reputation(): number;
+  isSanctioned(): boolean;
+  isSanctionedBy(other: Player): boolean;
+  nukeCostMultiplier(): number;
   // Doomsday Clock (anti-stall): marked when below the rising territory bar.
   inDoomsdayClock(): boolean;
   /** Territory is actively rotting away (the final doomsday phase). */

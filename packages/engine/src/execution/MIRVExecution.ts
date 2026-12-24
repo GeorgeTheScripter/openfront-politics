@@ -18,6 +18,7 @@ import {
 } from "@openfront/engine-lib/snapshot/SnapshotType";
 import { simpleHash } from "@openfront/engine-lib/Util";
 import { z } from "zod";
+import { reportNuclearStrike } from "../game/Politics";
 import { Execution, Game, Player, Unit } from "../game/Game";
 import { UniversalPathFinding } from "../pathfinding/PathFinder";
 import {
@@ -158,6 +159,7 @@ export class MirvExecution implements Execution {
           this.targetPlayer.updateRelation(this.player, -100);
           this.player.updateRelation(this.targetPlayer, -100);
         }
+        reportNuclearStrike(this.mg, this.player, this.targetPlayer);
       }
       const x = Math.floor((this.baseX + this.mg.x(this.nuke.tile())) / 2);
       const y = Math.max(0, this.baseY - 500) + 50;
