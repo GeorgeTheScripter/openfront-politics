@@ -28,6 +28,7 @@ import { NoOpExecution } from "./NoOpExecution";
 import { PauseExecution } from "./PauseExecution";
 import { QuickChatExecution } from "./QuickChatExecution";
 import { RetreatExecution } from "./RetreatExecution";
+import { SanctionVoteExecution } from "./SanctionVoteExecution";
 import { SpawnExecution } from "./SpawnExecution";
 import { TargetPlayerExecution } from "./TargetPlayerExecution";
 import { TransportShipExecution } from "./TransportShipExecution";
@@ -98,6 +99,8 @@ export class Executor {
         return new AllianceRejectExecution(intent.requestor, player);
       case "breakAlliance":
         return new BreakAllianceExecution(player, intent.recipient);
+      case "sanction_vote":
+        return new SanctionVoteExecution(player, intent.target, intent.support);
       case "targetPlayer":
         return new TargetPlayerExecution(player, intent.target);
       case "emoji":

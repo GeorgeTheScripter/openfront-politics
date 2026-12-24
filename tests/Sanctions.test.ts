@@ -1,5 +1,6 @@
 import { PlayerType, UnitType } from "@openfront/engine-api/game/GameTypes";
 import { NukeExecution } from "@openfront/engine/execution/NukeExecution";
+import { SanctionVoteExecution } from "@openfront/engine/execution/SanctionVoteExecution";
 import { Game, Player } from "@openfront/engine/game/Game";
 import {
   castSanctionVote,
@@ -148,5 +149,14 @@ describe("Sanction effects", () => {
     sanction();
     const after = game.config().troopIncreaseRate(aggressor);
     expect(after / before).toBeCloseTo(0.75, 1);
+  });
+});
+
+describe("SanctionVoteExecution", () => {
+  test("records the vote", () => {
+    reportNuclearStrike(game, aggressor, victim);
+    game.addExecution(new SanctionVoteExecution(third, aggressor.id(), false));
+    ticks(2);
+    expect(aggressor.politics.vote?.no).toEqual([third.smallID()]);
   });
 });

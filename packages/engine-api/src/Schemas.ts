@@ -50,7 +50,8 @@ export type Intent =
   | ToggleGameStartTimer
   | SetLobbyScenarioIntent
   | CrowdControlIntent
-  | SetLobbyMapIntent;
+  | SetLobbyMapIntent
+  | SanctionVoteIntent;
 
 export type AttackIntent = z.infer<typeof AttackIntentSchema>;
 export type CancelAttackIntent = z.infer<typeof CancelAttackIntentSchema>;
@@ -92,6 +93,7 @@ export type SetLobbyScenarioIntent = z.infer<
 >;
 export type CrowdControlIntent = z.infer<typeof CrowdControlIntentSchema>;
 export type SetLobbyMapIntent = z.infer<typeof SetLobbyMapIntentSchema>;
+export type SanctionVoteIntent = z.infer<typeof SanctionVoteIntentSchema>;
 
 export type Turn = z.infer<typeof TurnSchema>;
 export type GameConfig = z.infer<typeof GameConfigSchema>;
@@ -483,6 +485,12 @@ export const AllianceRejectIntentSchema = z.object({
   requestor: MappedID,
 });
 
+export const SanctionVoteIntentSchema = z.object({
+  type: z.literal("sanction_vote"),
+  target: MappedID,
+  support: z.boolean(),
+});
+
 export const BreakAllianceIntentSchema = z.object({
   type: z.literal("breakAlliance"),
   recipient: MappedID,
@@ -756,6 +764,7 @@ export const IntentSchema = z.compile(
     SetLobbyScenarioIntentSchema,
     CrowdControlIntentSchema,
     SetLobbyMapIntentSchema,
+    SanctionVoteIntentSchema,
   ]),
 );
 

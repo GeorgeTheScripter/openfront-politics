@@ -212,6 +212,7 @@ function queuedIntent(game: Game, p: Player, tick: number): Intent | null {
     { type: "allianceExtension", recipient: other.id() },
     { type: "targetPlayer", target: other.id() },
     { type: "emoji", recipient: AllPlayers, emoji: 0 },
+    { type: "sanction_vote", target: other.id(), support: true },
     { type: "donate_gold", recipient: other.id(), gold: 1 },
     { type: "donate_troops", recipient: other.id(), troops: 1 },
     { type: "embargo", targetID: other.id(), action: "start" },

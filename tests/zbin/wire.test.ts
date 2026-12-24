@@ -78,6 +78,7 @@ const SAMPLE_INTENTS: StampedIntent[] = [
   { type: "allianceReject", clientID: P3, requestor: P1 },
   { type: "allianceExtension", clientID: P1, recipient: P3 },
   { type: "breakAlliance", clientID: P1, recipient: P3 },
+  { type: "sanction_vote", clientID: P1, target: P3, support: true },
   { type: "targetPlayer", clientID: P2, target: P1 },
   { type: "emoji", clientID: P1, recipient: "AllPlayers", emoji: 3 },
   { type: "emoji", clientID: P1, recipient: P2, emoji: 0 },
