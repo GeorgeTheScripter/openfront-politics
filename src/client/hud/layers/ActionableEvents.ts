@@ -43,7 +43,7 @@ type CardAction = "focus" | "accept" | "reject" | "renew" | "ignore";
 
 // The same flat block as the events feed above. The sentence starts in the
 // feed's 20px icon column, on the same edge as the event text.
-const LIST =
+export const LIST =
   "flex flex-col w-full min-[1200px]:w-96 max-w-full pointer-events-auto";
 // The cards scroll when they alone are taller than the room under the top
 // HUD (index.html). The scroller reaches past them on the start side and the
@@ -59,20 +59,21 @@ const SCROLLER =
 const SPACE = "grid grid-rows-[1fr] grid-cols-[minmax(0,1fr)]";
 const OPENING = "animate-card-open motion-reduce:animate-none";
 // Positioned and clipped for the time-left line on its bottom edge.
-const CARD =
+export const CARD =
   "hud-panel relative overflow-hidden rounded-lg sm:max-lg:landscape:rounded-l-none mt-1 p-2 text-white animate-card-rise motion-reduce:animate-none";
 // Positioned, so the content draws over a renewal's tint.
-const HEAD = "relative grid grid-cols-[1.25rem_minmax(0,1fr)_auto] gap-x-2";
-const ICON_SIZE = 16;
+export const HEAD =
+  "relative grid grid-cols-[1.25rem_minmax(0,1fr)_auto] gap-x-2";
+export const ICON_SIZE = 16;
 // One text line tall, so a wrapped sentence keeps the icon on its first line.
-const MARK =
+export const MARK =
   "flex h-5 lg:h-6 items-center justify-center transition-colors duration-100";
 const FOCUS_RING =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aquarius";
-const TITLE = `min-w-0 self-baseline cursor-pointer rounded-sm text-start text-sm/5 lg:text-base/6 font-semibold wrap-anywhere transition-colors duration-100 pointer-fine:hover:text-aquarius ${FOCUS_RING}`;
+export const TITLE = `min-w-0 self-baseline cursor-pointer rounded-sm text-start text-sm/5 lg:text-base/6 font-semibold wrap-anywhere transition-colors duration-100 pointer-fine:hover:text-aquarius ${FOCUS_RING}`;
 // On the title's first baseline. The minimum width keeps the title from
 // shifting when the count drops a digit.
-const SECONDS =
+export const SECONDS =
   "min-w-[3ch] self-baseline text-end text-[13px]/5 lg:text-sm/5 font-semibold tabular-nums text-white/70 transition-opacity duration-100 motion-reduce:transition-none";
 // Labels keep today's 12px until the card takes its 384px width at 1200px
 // (from 1024px it is only 262px wide), and the sides stay narrow, so the
@@ -89,13 +90,14 @@ const SECONDS =
 // in a narrower column the card takes the column's width (SPACE).
 // Once answered, the other buttons close up (inert) and the gap with them,
 // so the chosen one takes the row.
-const ACTIONS =
+export const ACTIONS =
   "@container [contain-intrinsic-inline-size:18rem] relative mt-2 flex flex-wrap transition-[gap] duration-120 ease-out motion-reduce:transition-none";
-const BUTTON = `inline-flex min-h-8 lg:min-h-9 min-w-fit max-w-full items-center justify-center gap-1 overflow-hidden text-center inert:whitespace-nowrap rounded-md px-2.5 py-1 @max-2xs:px-2 text-xs min-[1200px]:text-sm font-semibold cursor-pointer disabled:cursor-default transition-[color,background-color,flex-grow,max-width,padding,opacity] duration-120 ease-out motion-reduce:transition-none inert:min-w-0 inert:max-w-0 inert:grow-0 inert:px-0 inert:opacity-0 ${FOCUS_RING}`;
-const QUIET = "bg-white/6 pointer-fine:hover:bg-white/10 active:bg-white/15";
+export const BUTTON = `inline-flex min-h-8 lg:min-h-9 min-w-fit max-w-full items-center justify-center gap-1 overflow-hidden text-center inert:whitespace-nowrap rounded-md px-2.5 py-1 @max-2xs:px-2 text-xs min-[1200px]:text-sm font-semibold cursor-pointer disabled:cursor-default transition-[color,background-color,flex-grow,max-width,padding,opacity] duration-120 ease-out motion-reduce:transition-none inert:min-w-0 inert:max-w-0 inert:grow-0 inert:px-0 inert:opacity-0 ${FOCUS_RING}`;
+export const QUIET =
+  "bg-white/6 pointer-fine:hover:bg-white/10 active:bg-white/15";
 // Hover darkens: the lighter shades hold white text under 4.5:1.
-const YES = "flex-1 bg-green-700 pointer-fine:hover:bg-green-800";
-const NO = "flex-1 bg-red-600 pointer-fine:hover:bg-red-700";
+export const YES = "flex-1 bg-green-700 pointer-fine:hover:bg-green-800";
+export const NO = "flex-1 bg-red-600 pointer-fine:hover:bg-red-700";
 // The chosen button's icon pops once.
 const POP = "animate-card-answer-pop motion-reduce:animate-none";
 // An alliance about to end is the more urgent card: it carries the tint of

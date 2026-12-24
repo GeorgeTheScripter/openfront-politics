@@ -3300,14 +3300,14 @@
     "no": "No",
     "own_vote": "Others are voting on sanctions against you",
     "prompt": "{name} used a nuclear weapon. Impose sanctions?",
-    "sanctioned": "{name} is under sanctions: {seconds}s",
+    "sanctioned": "{name} is under sanctions",
     "started": "Vote on sanctions against {name}",
     "status_failed": "Sanctions against {name} rejected",
     "status_passed": "Sanctions imposed on {name}",
-    "tally": "For {yes}% · Against {no}% · {seconds}s",
+    "tally": "For {yes}% · Against {no}%",
     "voted": "Vote cast",
     "yes": "Yes",
-    "you_sanctioned": "You are under sanctions: no trade with supporters, no nuclear weapons, slower troop growth ({seconds}s)"
+    "you_sanctioned": "You are under sanctions: no trade with supporters, no nuclear weapons, slower troop growth"
   },
   "saved_games": {
     "code_placeholder": "Paste a shared game link or code",
